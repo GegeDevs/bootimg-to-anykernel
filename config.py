@@ -10,7 +10,7 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 OWNER_ID = int(os.environ.get("OWNER_ID") or "0")
 
 # AnyKernel3 Repository Configuration
-ANYKERNEL_REPO = os.environ.get("ANYKERNEL_REPO") or "https://github.com/osm0sis/AnyKernel3.git"
+ANYKERNEL_REPO = os.environ.get("ANYKERNEL_REPO") or "https://github.com/GegeDevs/AnyKernel3.git"
 ANYKERNEL_BRANCH = os.environ.get("ANYKERNEL_BRANCH") or "master"
 
 # Gofile.io downloader configuration
