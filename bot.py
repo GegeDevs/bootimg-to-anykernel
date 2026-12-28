@@ -200,10 +200,11 @@ async def process_boot_img(client: Client, message: Message, boot_path: str, tem
 
         await status_msg.edit_text("🤐 Creating flashable zip archive...")
 
-        # Kernel version from the extracted kernel, e.g. "5.10.198-android12-9-g1234abcd"
+        # Kernel version from the extracted kernel, e.g. "5.10.276-FleurX".
+        # Require digits so the format string "Linux version %s (%s)" is skipped.
         version = "unknown"
         with open(image_path, "rb") as f:
-            match = re.search(rb"Linux version (\S+)", f.read())
+            match = re.search(rb"Linux version (\d+\.\d+[^\s\x00]*)", f.read())
         if match:
             version = re.sub(r"[^A-Za-z0-9._-]", "_", match.group(1).decode(errors="ignore"))[:60]
 
