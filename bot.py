@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import shutil
 import tempfile
@@ -199,7 +200,14 @@ async def process_boot_img(client: Client, message: Message, boot_path: str, tem
 
         await status_msg.edit_text("🤐 Creating flashable zip archive...")
 
-        zip_base_name = os.path.join(temp_dir, "AnyKernel_Flashable")
+        # Kernel version from the extracted kernel, e.g. "5.10.198-android12-9-g1234abcd"
+        version = "unknown"
+        with open(image_path, "rb") as f:
+            match = re.search(rb"Linux version (\S+)", f.read())
+        if match:
+            version = re.sub(r"[^A-Za-z0-9._-]", "_", match.group(1).decode(errors="ignore"))[:60]
+
+        zip_base_name = os.path.join(temp_dir, f"AnyKernel_Flashable_{version}")
         
         # Run archiving in executor to keep loop non-blocking
         await loop.run_in_executor(None, lambda: shutil.make_archive(zip_base_name, "zip", anykernel_dir))
